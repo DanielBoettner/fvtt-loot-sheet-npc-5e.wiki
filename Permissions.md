@@ -10,8 +10,6 @@ To allow players to **loot** or **buy** items from a sheet the players need at l
 
 ## Permissions via [API](https://github.com/DanielBoettner/fvtt-loot-sheet-npc-5e/blob/Refactor-BugBear/modules/API.js)
 
-You can find Macros making use of all the following Examples in the macro compendium shipped with the module.
-
 ### Get current Permissions
 You can use the API to get tokens current permissions via 
 
@@ -55,4 +53,6 @@ const API =  game.modules.get("lootsheetnpc5e").public.API; // with currently se
 API.convertTokens(canvas.tokens.controlled, 'merchant');
 ```
 
+## Permissions via Macros
+You can find Macros making use of all the following Examples in the macro compendium shipped with the module.
 
