@@ -47,10 +47,15 @@ if(verbose) {
 
 ```js
 const API =  game.modules.get("lootsheetnpc5e").public.API, // get the LootSheetNPC5e public API
-      token = canvas.tokens.controlled[0]; //get first selected token
+      token = canvas.tokens.controlled[0], //get first selected token
+      players = game.users.filter((user) => {return (user.role == 'player' || user.role == 'trusted' )});  
 
-
-
+/*
+* Both parameters could be omitted
+* defaults to 
+*  - selected tokens (game.canvas.tokens.controlled)
+*  - all players
+*/
 API.makeObservable(token,players);
 
 ```
@@ -64,7 +69,7 @@ type = 'merchant', // could be merchant or loot
     
 if(verbose) {
     API.getPermissionForPlayers(token,undefined,verbose);
-    await API.convertToken(token, 'loot', undefined, verbose);
+    await API.convertToken(token, type, undefined, verbose);
     API.getPermissionForPlayers(token,undefined,verbose);
 } else {
    let res = await API.convertToken();
